@@ -1,0 +1,16 @@
+sentence,category,true_label
+"the unit cost $ 275 to start with , so it is not worth repairing .",LAPTOP#PRICE,Explicit
+"going from acer 15 to acer 11 was difficult , 11 inches seems too small for me .",LAPTOP#DESIGN_FEATURES,Explicit
+"going from acer 15 to acer 11 was difficult , 11 inches seems too small for me .",LAPTOP#DESIGN_FEATURES,Explicit
+"also it ' s not a true ssd drive in there but emmc , which makes a difference .",HARD_DISC#OPERATION_PERFORMANCE,Explicit
+the computer has difficulty switching between tablet and computer .,LAPTOP#USABILITY,Explicit
+2 / 28 / 18 - a couple days ago i updated the chrome os .,OS#GENERAL,Explicit
+it ' s just that chrome doesn ' t work the same with a chromebook as it does with windows .,OS#OPERATION_PERFORMANCE,Explicit
+hopefully in 10 years they ' ll have this figured out and it won ' t suck so badly .,LAPTOP#GENERAL,Implicit
+hopefully in 10 years they ' ll have this figured out and it won ' t suck so badly .,LAPTOP#GENERAL,Implicit
+bought this last year on july .,LAPTOP#GENERAL,Implicit
+i rarely use the keyboard .,KEYBOARD#GENERAL,Explicit
+- great price for a touchscreen chromebook,LAPTOP#PRICE,Explicit
+"it is glitchy , and barely usable .",HARDWARE#OPERATION_PERFORMANCE,Implicit
+"it is glitchy , and barely usable .",HARDWARE#OPERATION_PERFORMANCE,Implicit
+"i ordered one , the touch pad failed to work consistently .",HARDWARE#OPERATION_PERFORMANCE,Explicit

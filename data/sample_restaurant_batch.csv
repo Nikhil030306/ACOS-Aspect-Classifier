@@ -1,0 +1,16 @@
+sentence,category,true_label
+yum !,FOOD#QUALITY,Implicit
+serves really good sushi .,FOOD#QUALITY,Explicit
+not the biggest portions but adequate .,FOOD#STYLE_OPTIONS,Explicit
+not the biggest portions but adequate .,FOOD#STYLE_OPTIONS,Explicit
+green tea creme brulee is a must !,FOOD#QUALITY,Explicit
+it has great sushi and even better service .,FOOD#QUALITY,Explicit
+it has great sushi and even better service .,SERVICE#GENERAL,Explicit
+the entire staff was extremely accomodating and tended to my every need .,SERVICE#GENERAL,Explicit
+i ' ve been to this restaurant over a dozen times with no complaints to date .,RESTAURANT#GENERAL,Explicit
+the owner is belligerent to guests that have a complaint .,SERVICE#GENERAL,Explicit
+good food !,FOOD#QUALITY,Explicit
+this is a great place to get a delicious meal .,FOOD#QUALITY,Explicit
+this is a great place to get a delicious meal .,RESTAURANT#GENERAL,Explicit
+the staff is pretty friendly .,SERVICE#GENERAL,Explicit
+the onion rings are great !,FOOD#QUALITY,Explicit

@@ -1,0 +1,480 @@
+{
+  "laptop": {
+    "categories": [
+      "LAPTOP#GENERAL",
+      "LAPTOP#OPERATION_PERFORMANCE",
+      "LAPTOP#DESIGN_FEATURES",
+      "LAPTOP#QUALITY",
+      "LAPTOP#PRICE",
+      "KEYBOARD#GENERAL",
+      "BATTERY#OPERATION_PERFORMANCE",
+      "DISPLAY#OPERATION_PERFORMANCE",
+      "LAPTOP#USABILITY",
+      "DISPLAY#GENERAL",
+      "DISPLAY#DESIGN_FEATURES",
+      "KEYBOARD#DESIGN_FEATURES",
+      "KEYBOARD#OPERATION_PERFORMANCE",
+      "SOFTWARE#OPERATION_PERFORMANCE",
+      "SUPPORT#GENERAL",
+      "OS#OPERATION_PERFORMANCE",
+      "DISPLAY#QUALITY",
+      "COMPANY#GENERAL",
+      "HARDWARE#OPERATION_PERFORMANCE",
+      "BATTERY#GENERAL",
+      "LAPTOP#PORTABILITY",
+      "MULTIMEDIA_DEVICES#OPERATION_PERFORMANCE",
+      "SOFTWARE#GENERAL",
+      "HARDWARE#GENERAL",
+      "KEYBOARD#USABILITY",
+      "MULTIMEDIA_DEVICES#GENERAL",
+      "CPU#OPERATION_PERFORMANCE",
+      "KEYBOARD#QUALITY",
+      "POWER_SUPPLY#OPERATION_PERFORMANCE",
+      "BATTERY#QUALITY",
+      "PORTS#OPERATION_PERFORMANCE",
+      "SOFTWARE#USABILITY",
+      "MULTIMEDIA_DEVICES#QUALITY",
+      "MEMORY#GENERAL",
+      "HARD_DISC#OPERATION_PERFORMANCE",
+      "PORTS#GENERAL",
+      "SUPPORT#QUALITY",
+      "HARDWARE#DESIGN_FEATURES",
+      "MEMORY#OPERATION_PERFORMANCE",
+      "OS#GENERAL",
+      "OS#USABILITY",
+      "SHIPPING#GENERAL",
+      "SOFTWARE#DESIGN_FEATURES",
+      "CPU#GENERAL",
+      "HARDWARE#QUALITY",
+      "DISPLAY#USABILITY",
+      "OS#DESIGN_FEATURES",
+      "POWER_SUPPLY#GENERAL",
+      "HARD_DISC#GENERAL",
+      "LAPTOP#CONNECTIVITY",
+      "LAPTOP#MISCELLANEOUS",
+      "PORTS#CONNECTIVITY",
+      "FANS&COOLING#OPERATION_PERFORMANCE",
+      "GRAPHICS#OPERATION_PERFORMANCE",
+      "MEMORY#DESIGN_FEATURES",
+      "OS#QUALITY",
+      "POWER_SUPPLY#QUALITY",
+      "SHIPPING#QUALITY",
+      "SUPPORT#OPERATION_PERFORMANCE",
+      "HARDWARE#USABILITY",
+      "HARD_DISC#DESIGN_FEATURES",
+      "MULTIMEDIA_DEVICES#DESIGN_FEATURES",
+      "SHIPPING#OPERATION_PERFORMANCE",
+      "POWER_SUPPLY#DESIGN_FEATURES",
+      "WARRANTY#GENERAL",
+      "BATTERY#DESIGN_FEATURES",
+      "COMPANY#QUALITY",
+      "FANS&COOLING#GENERAL",
+      "GRAPHICS#GENERAL",
+      "PORTS#DESIGN_FEATURES",
+      "PORTS#QUALITY",
+      "PORTS#USABILITY",
+      "COMPANY#OPERATION_PERFORMANCE",
+      "DISPLAY#PRICE",
+      "FANS&COOLING#QUALITY",
+      "HARD_DISC#PRICE",
+      "MEMORY#QUALITY",
+      "MOUSE#GENERAL",
+      "Out_Of_Scope#GENERAL",
+      "SOFTWARE#QUALITY",
+      "FANS&COOLING#DESIGN_FEATURES",
+      "GRAPHICS#USABILITY",
+      "HARD_DISC#QUALITY",
+      "HARD_DISC#USABILITY",
+      "MEMORY#USABILITY",
+      "MOTHERBOARD#QUALITY",
+      "MULTIMEDIA_DEVICES#CONNECTIVITY",
+      "OPTICAL_DRIVES#USABILITY",
+      "Out_Of_Scope#OPERATION_PERFORMANCE",
+      "PORTS#PORTABILITY",
+      "POWER_SUPPLY#CONNECTIVITY",
+      "SHIPPING#PRICE",
+      "SOFTWARE#PRICE",
+      "SUPPORT#PRICE",
+      "COMPANY#DESIGN_FEATURES",
+      "COMPANY#PRICE",
+      "CPU#DESIGN_FEATURES",
+      "CPU#PRICE",
+      "CPU#QUALITY",
+      "GRAPHICS#DESIGN_FEATURES",
+      "HARDWARE#PRICE",
+      "KEYBOARD#PORTABILITY",
+      "KEYBOARD#PRICE",
+      "MOTHERBOARD#OPERATION_PERFORMANCE",
+      "MULTIMEDIA_DEVICES#PRICE",
+      "MULTIMEDIA_DEVICES#USABILITY",
+      "OPTICAL_DRIVES#DESIGN_FEATURES",
+      "OPTICAL_DRIVES#GENERAL",
+      "OPTICAL_DRIVES#OPERATION_PERFORMANCE",
+      "OS#MISCELLANEOUS",
+      "Out_Of_Scope#USABILITY",
+      "SOFTWARE#PORTABILITY",
+      "SUPPORT#DESIGN_FEATURES",
+      "WARRANTY#QUALITY"
+    ],
+    "models": {
+      "D+LR": {
+        "file": "models/laptop/D_LR.joblib",
+        "config": "D",
+        "display_name": "Config D: LR (Fusion + Meta \u2014 Calibrated Probs)",
+        "test_metrics": {
+          "n": 1161,
+          "accuracy": 0.8751076658053403,
+          "macro_precision": 0.8040821939336791,
+          "macro_recall": 0.820093286154129,
+          "macro_f1": 0.8116198266649508,
+          "implicit_p": 0.6785714285714286,
+          "implicit_r": 0.7276595744680852,
+          "implicit_f1": 0.702258726899384,
+          "implicit_support": 235,
+          "explicit_p": 0.9295929592959296,
+          "explicit_r": 0.9125269978401728,
+          "explicit_f1": 0.9209809264305178,
+          "explicit_support": 926,
+          "confusion_matrix": [
+            [
+              171,
+              64
+            ],
+            [
+              81,
+              845
+            ]
+          ],
+          "correct": 1016,
+          "errors": 145,
+          "roc_auc": 0.8946348972933229,
+          "pr_auc_implicit": 0.7895557573348253
+        }
+      },
+      "D+SGD": {
+        "file": "models/laptop/D_SGD.joblib",
+        "config": "D",
+        "display_name": "Config D: SGD (Dev-Selected Best)",
+        "test_metrics": {
+          "n": 1161,
+          "accuracy": 0.8751076658053403,
+          "macro_precision": 0.8034330011074198,
+          "macro_recall": 0.8248563944671661,
+          "macro_f1": 0.8133020293956839,
+          "implicit_p": 0.6744186046511628,
+          "implicit_r": 0.7404255319148936,
+          "implicit_f1": 0.7058823529411765,
+          "implicit_support": 235,
+          "explicit_p": 0.9324473975636767,
+          "explicit_r": 0.9092872570194385,
+          "explicit_f1": 0.9207217058501913,
+          "explicit_support": 926,
+          "confusion_matrix": [
+            [
+              174,
+              61
+            ],
+            [
+              84,
+              842
+            ]
+          ],
+          "correct": 1016,
+          "errors": 145,
+          "roc_auc": 0.8696291530720095,
+          "pr_auc_implicit": 0.7215339073915996
+        }
+      },
+      "D+LinearSVC": {
+        "file": "models/laptop/D_LinearSVC.joblib",
+        "config": "D",
+        "display_name": "Config D: LinearSVC (Fusion + Meta)",
+        "test_metrics": {
+          "n": 1161,
+          "accuracy": 0.8716623600344531,
+          "macro_precision": 0.799946815167063,
+          "macro_recall": 0.8084072423142319,
+          "macro_f1": 0.8040444179126118,
+          "implicit_p": 0.6762295081967213,
+          "implicit_r": 0.7021276595744681,
+          "implicit_f1": 0.6889352818371608,
+          "implicit_support": 235,
+          "explicit_p": 0.9236641221374046,
+          "explicit_r": 0.9146868250539957,
+          "explicit_f1": 0.919153553988063,
+          "explicit_support": 926,
+          "confusion_matrix": [
+            [
+              165,
+              70
+            ],
+            [
+              79,
+              847
+            ]
+          ],
+          "correct": 1012,
+          "errors": 149,
+          "roc_auc": 0.8914043472266899,
+          "pr_auc_implicit": 0.7819509919045543
+        }
+      },
+      "B+LinearSVC": {
+        "file": "models/laptop/B_LinearSVC.joblib",
+        "config": "B",
+        "display_name": "Config B: LinearSVC (Text + Category)",
+        "test_metrics": {
+          "n": 1161,
+          "accuracy": 0.8621877691645133,
+          "macro_precision": 0.7846168582375479,
+          "macro_recall": 0.807230825789256,
+          "macro_f1": 0.7948980673426844,
+          "implicit_p": 0.6436781609195402,
+          "implicit_r": 0.7148936170212766,
+          "implicit_f1": 0.6774193548387096,
+          "implicit_support": 235,
+          "explicit_p": 0.9255555555555556,
+          "explicit_r": 0.8995680345572354,
+          "explicit_f1": 0.9123767798466593,
+          "explicit_support": 926,
+          "confusion_matrix": [
+            [
+              168,
+              67
+            ],
+            [
+              93,
+              833
+            ]
+          ],
+          "correct": 1001,
+          "errors": 160,
+          "roc_auc": 0.8723794862368457,
+          "pr_auc_implicit": 0.7335592030734912
+        }
+      },
+      "A+LinearSVC": {
+        "file": "models/laptop/A_LinearSVC.joblib",
+        "config": "A",
+        "display_name": "Config A: LinearSVC (Text Only)",
+        "test_metrics": {
+          "n": 1161,
+          "accuracy": 0.8475452196382429,
+          "macro_precision": 0.76363049698987,
+          "macro_recall": 0.7853499379624098,
+          "macro_f1": 0.7734384388522919,
+          "implicit_p": 0.6106870229007634,
+          "implicit_r": 0.6808510638297872,
+          "implicit_f1": 0.6438631790744467,
+          "implicit_support": 235,
+          "explicit_p": 0.9165739710789766,
+          "explicit_r": 0.8898488120950324,
+          "explicit_f1": 0.903013698630137,
+          "explicit_support": 926,
+          "confusion_matrix": [
+            [
+              160,
+              75
+            ],
+            [
+              102,
+              824
+            ]
+          ],
+          "correct": 984,
+          "errors": 177,
+          "roc_auc": 0.8497702311474656,
+          "pr_auc_implicit": 0.6894111121207962
+        }
+      }
+    }
+  },
+  "restaurant": {
+    "categories": [
+      "FOOD#QUALITY",
+      "SERVICE#GENERAL",
+      "RESTAURANT#GENERAL",
+      "AMBIENCE#GENERAL",
+      "FOOD#STYLE_OPTIONS",
+      "RESTAURANT#MISCELLANEOUS",
+      "FOOD#PRICES",
+      "RESTAURANT#PRICES",
+      "DRINKS#QUALITY",
+      "DRINKS#STYLE_OPTIONS",
+      "LOCATION#GENERAL",
+      "DRINKS#PRICES"
+    ],
+    "models": {
+      "D+LR": {
+        "file": "models/restaurant/D_LR.joblib",
+        "config": "D",
+        "display_name": "Config D: LR (Fusion + Meta \u2014 Calibrated Probs)",
+        "test_metrics": {
+          "n": 916,
+          "accuracy": 0.9039301310043668,
+          "macro_precision": 0.8587496485143875,
+          "macro_recall": 0.8834171458337507,
+          "macro_f1": 0.8699938067712634,
+          "implicit_p": 0.7659574468085106,
+          "implicit_r": 0.8450704225352113,
+          "implicit_f1": 0.8035714285714286,
+          "implicit_support": 213,
+          "explicit_p": 0.9515418502202643,
+          "explicit_r": 0.9217638691322901,
+          "explicit_f1": 0.9364161849710982,
+          "explicit_support": 703,
+          "confusion_matrix": [
+            [
+              180,
+              33
+            ],
+            [
+              55,
+              648
+            ]
+          ],
+          "correct": 828,
+          "errors": 88,
+          "roc_auc": 0.9356580449982972,
+          "pr_auc_implicit": 0.8603753151473769
+        }
+      },
+      "D+SGD": {
+        "file": "models/restaurant/D_SGD.joblib",
+        "config": "D",
+        "display_name": "Config D: SGD (Dev-Selected Best)",
+        "test_metrics": {
+          "n": 916,
+          "accuracy": 0.8657205240174672,
+          "macro_precision": 0.8075750469043153,
+          "macro_recall": 0.8503429300315883,
+          "macro_f1": 0.8247249952162936,
+          "implicit_p": 0.6730769230769231,
+          "implicit_r": 0.8215962441314554,
+          "implicit_f1": 0.7399577167019028,
+          "implicit_support": 213,
+          "explicit_p": 0.9420731707317073,
+          "explicit_r": 0.8790896159317212,
+          "explicit_f1": 0.9094922737306843,
+          "explicit_support": 703,
+          "confusion_matrix": [
+            [
+              175,
+              38
+            ],
+            [
+              85,
+              618
+            ]
+          ],
+          "correct": 793,
+          "errors": 123,
+          "roc_auc": 0.9022599322821709,
+          "pr_auc_implicit": 0.7185735647079466
+        }
+      },
+      "D+LinearSVC": {
+        "file": "models/restaurant/D_LinearSVC.joblib",
+        "config": "D",
+        "display_name": "Config D: LinearSVC (Fusion + Meta)",
+        "test_metrics": {
+          "n": 916,
+          "accuracy": 0.9006550218340611,
+          "macro_precision": 0.8523419487926223,
+          "macro_recall": 0.8878281543218534,
+          "macro_f1": 0.8677323482601749,
+          "implicit_p": 0.7479674796747967,
+          "implicit_r": 0.863849765258216,
+          "implicit_f1": 0.8017429193899782,
+          "implicit_support": 213,
+          "explicit_p": 0.9567164179104478,
+          "explicit_r": 0.9118065433854907,
+          "explicit_f1": 0.9337217771303714,
+          "explicit_support": 703,
+          "confusion_matrix": [
+            [
+              184,
+              29
+            ],
+            [
+              62,
+              641
+            ]
+          ],
+          "correct": 825,
+          "errors": 91,
+          "roc_auc": 0.9363125171131101,
+          "pr_auc_implicit": 0.8596615165890413
+        }
+      },
+      "B+LinearSVC": {
+        "file": "models/restaurant/B_LinearSVC.joblib",
+        "config": "B",
+        "display_name": "Config B: LinearSVC (Text + Category)",
+        "test_metrics": {
+          "n": 916,
+          "accuracy": 0.8722707423580786,
+          "macro_precision": 0.8185135308451968,
+          "macro_recall": 0.8317038313331864,
+          "macro_f1": 0.8247469040614723,
+          "implicit_p": 0.7123893805309734,
+          "implicit_r": 0.755868544600939,
+          "implicit_f1": 0.7334851936218679,
+          "implicit_support": 213,
+          "explicit_p": 0.9246376811594202,
+          "explicit_r": 0.9075391180654339,
+          "explicit_f1": 0.9160086145010768,
+          "explicit_support": 703,
+          "confusion_matrix": [
+            [
+              161,
+              52
+            ],
+            [
+              65,
+              638
+            ]
+          ],
+          "correct": 799,
+          "errors": 117,
+          "roc_auc": 0.9120369442830525,
+          "pr_auc_implicit": 0.8078062011627737
+        }
+      },
+      "A+LinearSVC": {
+        "file": "models/restaurant/A_LinearSVC.joblib",
+        "config": "A",
+        "display_name": "Config A: LinearSVC (Text Only)",
+        "test_metrics": {
+          "n": 916,
+          "accuracy": 0.8198689956331878,
+          "macro_precision": 0.7501792885829031,
+          "macro_recall": 0.7795664456153707,
+          "macro_f1": 0.7622295112915025,
+          "implicit_p": 0.5952380952380952,
+          "implicit_r": 0.704225352112676,
+          "implicit_f1": 0.6451612903225806,
+          "implicit_support": 213,
+          "explicit_p": 0.9051204819277109,
+          "explicit_r": 0.8549075391180654,
+          "explicit_f1": 0.8792977322604243,
+          "explicit_support": 703,
+          "confusion_matrix": [
+            [
+              150,
+              63
+            ],
+            [
+              102,
+              601
+            ]
+          ],
+          "correct": 751,
+          "errors": 165,
+          "roc_auc": 0.8713394640006946,
+          "pr_auc_implicit": 0.6999838393599815
+        }
+      }
+    }
+  }
+}
