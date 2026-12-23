@@ -112,8 +112,52 @@ def load_results():
 
 
 @st.cache_resource
-def load_pipeline(rel_path: str):
-    return joblib.load(ROOT / rel_path)
+def load_pipeline(domain_key: str, sys_key: str, rel_path: str):
+    """Load serialized model, or transparently re-fit from data/*.tsv if
+    runtime Python/scikit-learn version differs from training environment."""
+    try:
+        return joblib.load(ROOT / rel_path)
+    except Exception:
+        from sklearn.linear_model import LogisticRegression, SGDClassifier
+        from sklearn.pipeline import Pipeline
+        from sklearn.svm import LinearSVC
+        from features import build_preprocessor
+
+        prefix = "laptop" if domain_key == "laptop" else "rest16"
+        exp_key = "laptop_experiments" if domain_key == "laptop" else "restaurant_experiments"
+        rows = []
+        with open(DATA_DIR / f"{prefix}_quad_train.tsv", "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if not line.strip():
+                    continue
+                parts = line.split("\t")
+                s = clean_text(parts[0])
+                for q in parts[1:]:
+                    tok = q.strip().split()
+                    if len(tok) < 4:
+                        continue
+                    rows.append({
+                        "sentence": s,
+                        "category": clean_category(tok[1]),
+                        "aspect_type": 0 if tok[0] == "-1,-1" else 1,
+                    })
+        df_tr = pd.DataFrame(rows)
+        enh_meta = json.load(open(RESULTS_DIR / "enhanced_results.json", encoding="utf-8"))
+        bp = {
+            k.replace("clf__", ""): v
+            for k, v in enh_meta[exp_key]["models"][sys_key]["best_params"].items()
+        }
+        cfg, mname = sys_key.split("+")
+        if mname == "LR":
+            clf = LogisticRegression(class_weight="balanced", max_iter=2000, random_state=42, **bp)
+        elif mname == "LinearSVC":
+            clf = LinearSVC(class_weight="balanced", max_iter=5000, random_state=42, **bp)
+        else:
+            clf = SGDClassifier(class_weight="balanced", max_iter=2000, random_state=42, **bp)
+        pipe = Pipeline([("prep", build_preprocessor(cfg)), ("clf", clf)])
+        pipe.fit(df_tr, df_tr["aspect_type"].values)
+        return pipe
 
 
 @st.cache_data
@@ -282,7 +326,7 @@ def main():
             if not sentence.strip():
                 st.warning("Please enter a review sentence first.")
             else:
-                pipe = load_pipeline(dom_cat["models"][selected_sys]["file"])
+                pipe = load_pipeline(domain_key, selected_sys, dom_cat["models"][selected_sys]["file"])
                 X_one = make_input_df(sentence, active_cat)
                 pred_cls = int(pipe.predict(X_one)[0])  # 0=Implicit, 1=Explicit
                 p_imp, raw_score, is_prob = get_implicit_prob_and_raw(pipe, X_one)
@@ -351,7 +395,7 @@ def main():
                 st.markdown("**Compare Across Feature Configurations (Same Input)**")
                 cmp_rows = []
                 for k in ["A+LinearSVC", "B+LinearSVC", "D+LinearSVC", "D+LR", "D+SGD"]:
-                    pm = load_pipeline(dom_cat["models"][k]["file"])
+                    pm = load_pipeline(domain_key, k, dom_cat["models"][k]["file"])
                     pc = int(pm.predict(X_one)[0])
                     pi, _, _ = get_implicit_prob_and_raw(pm, X_one)
                     cmp_rows.append({
@@ -382,7 +426,7 @@ def main():
             if not {"sentence", "category"}.issubset(df_batch.columns):
                 st.error("CSV must contain at least `sentence` and `category` columns.")
             else:
-                pipe = load_pipeline(dom_cat["models"][selected_sys]["file"])
+                pipe = load_pipeline(domain_key, selected_sys, dom_cat["models"][selected_sys]["file"])
                 X_b = pd.DataFrame({
                     "sentence": df_batch["sentence"].astype(str).map(clean_text),
                     "category": df_batch["category"].astype(str).map(clean_category),
