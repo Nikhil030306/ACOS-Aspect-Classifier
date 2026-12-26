@@ -1,0 +1,286 @@
+{
+  "total_external_rows": 250000,
+  "total_study_rows_with_acos": 259434,
+  "amazon_source_total": 400000,
+  "amazon_200k": {
+    "corpus": "Amazon Polarity Product Reviews (200k sample)",
+    "n_rows": 200000,
+    "domain_models": "laptop",
+    "neutral_category_used": "LAPTOP#GENERAL",
+    "prep_sec": 4.86,
+    "models": {
+      "A+LinearSVC": {
+        "total_sec": 11.95,
+        "throughput_per_sec": 16730.6,
+        "ms_per_review": 0.0598,
+        "pred_implicit_count": 62143,
+        "pred_explicit_count": 137857,
+        "pred_implicit_pct": 31.07
+      },
+      "B+LinearSVC": {
+        "total_sec": 13.72,
+        "throughput_per_sec": 14580.6,
+        "ms_per_review": 0.0686,
+        "pred_implicit_count": 105269,
+        "pred_explicit_count": 94731,
+        "pred_implicit_pct": 52.63
+      },
+      "D+LinearSVC": {
+        "total_sec": 73.73,
+        "throughput_per_sec": 2712.5,
+        "ms_per_review": 0.3687,
+        "pred_implicit_count": 82919,
+        "pred_explicit_count": 117081,
+        "pred_implicit_pct": 41.46
+      },
+      "D+LR": {
+        "total_sec": 119.1,
+        "throughput_per_sec": 1679.3,
+        "ms_per_review": 0.5955,
+        "pred_implicit_count": 82236,
+        "pred_explicit_count": 117764,
+        "pred_implicit_pct": 41.12
+      },
+      "D+SGD": {
+        "total_sec": 32.98,
+        "throughput_per_sec": 6063.8,
+        "ms_per_review": 0.1649,
+        "pred_implicit_count": 84663,
+        "pred_explicit_count": 115337,
+        "pred_implicit_pct": 42.33
+      }
+    },
+    "by_rating": {
+      "Negative": {
+        "count": 100177,
+        "A_SVC_imp_pct": 31.06,
+        "D_LR_imp_pct": 41.53,
+        "D_SGD_imp_pct": 41.23
+      },
+      "Positive": {
+        "count": 99823,
+        "A_SVC_imp_pct": 31.08,
+        "D_LR_imp_pct": 40.7,
+        "D_SGD_imp_pct": 43.44
+      }
+    },
+    "by_length": {
+      "Short (<=15w)": {
+        "count": 104920,
+        "A_SVC_imp_pct": 30.99,
+        "D_LR_imp_pct": 44.54
+      },
+      "Medium (16-45w)": {
+        "count": 91607,
+        "A_SVC_imp_pct": 30.79,
+        "D_LR_imp_pct": 37.17
+      },
+      "Long (>45w)": {
+        "count": 3473,
+        "A_SVC_imp_pct": 41.06,
+        "D_LR_imp_pct": 41.89
+      }
+    },
+    "agreement": {
+      "A+LinearSVC_vs_B+LinearSVC": {
+        "agree_pct": 76.75,
+        "cohen_kappa": 0.5441
+      },
+      "B+LinearSVC_vs_D+LinearSVC": {
+        "agree_pct": 77.87,
+        "cohen_kappa": 0.5614
+      },
+      "A+LinearSVC_vs_D+LR": {
+        "agree_pct": 75.91,
+        "cohen_kappa": 0.4836
+      },
+      "D+LinearSVC_vs_D+LR": {
+        "agree_pct": 95.14,
+        "cohen_kappa": 0.8998
+      },
+      "D+LR_vs_D+SGD": {
+        "agree_pct": 89.1,
+        "cohen_kappa": 0.7758
+      }
+    },
+    "dlr_prob_implicit_hist": {
+      "counts": [
+        32883,
+        26848,
+        21503,
+        19199,
+        17331,
+        16387,
+        15524,
+        15809,
+        16183,
+        18333
+      ],
+      "edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "high_conf_pct": 47.12,
+      "uncertain_pct": 16.86
+    }
+  },
+  "yelp_50k": {
+    "corpus": "Yelp Restaurant & Local Reviews (50k full test)",
+    "n_rows": 50000,
+    "domain_models": "restaurant",
+    "neutral_category_used": "RESTAURANT#GENERAL",
+    "prep_sec": 0.35,
+    "models": {
+      "A+LinearSVC": {
+        "total_sec": 0.96,
+        "throughput_per_sec": 51814.2,
+        "ms_per_review": 0.0193,
+        "pred_implicit_count": 18251,
+        "pred_explicit_count": 31749,
+        "pred_implicit_pct": 36.5
+      },
+      "B+LinearSVC": {
+        "total_sec": 1.13,
+        "throughput_per_sec": 44134.8,
+        "ms_per_review": 0.0227,
+        "pred_implicit_count": 31738,
+        "pred_explicit_count": 18262,
+        "pred_implicit_pct": 63.48
+      },
+      "D+LinearSVC": {
+        "total_sec": 5.75,
+        "throughput_per_sec": 8697.3,
+        "ms_per_review": 0.115,
+        "pred_implicit_count": 32245,
+        "pred_explicit_count": 17755,
+        "pred_implicit_pct": 64.49
+      },
+      "D+LR": {
+        "total_sec": 11.81,
+        "throughput_per_sec": 4232.7,
+        "ms_per_review": 0.2363,
+        "pred_implicit_count": 32173,
+        "pred_explicit_count": 17827,
+        "pred_implicit_pct": 64.35
+      },
+      "D+SGD": {
+        "total_sec": 5.9,
+        "throughput_per_sec": 8480.1,
+        "ms_per_review": 0.1179,
+        "pred_implicit_count": 31798,
+        "pred_explicit_count": 18202,
+        "pred_implicit_pct": 63.6
+      }
+    },
+    "by_rating": {
+      "1-Star": {
+        "count": 10000,
+        "A_SVC_imp_pct": 43.97,
+        "D_LR_imp_pct": 70.0,
+        "D_SGD_imp_pct": 66.11
+      },
+      "2-Star": {
+        "count": 10000,
+        "A_SVC_imp_pct": 37.23,
+        "D_LR_imp_pct": 66.2,
+        "D_SGD_imp_pct": 63.7
+      },
+      "3-Star": {
+        "count": 10000,
+        "A_SVC_imp_pct": 33.83,
+        "D_LR_imp_pct": 63.98,
+        "D_SGD_imp_pct": 62.98
+      },
+      "4-Star": {
+        "count": 10000,
+        "A_SVC_imp_pct": 32.15,
+        "D_LR_imp_pct": 60.21,
+        "D_SGD_imp_pct": 61.47
+      },
+      "5-Star": {
+        "count": 10000,
+        "A_SVC_imp_pct": 35.33,
+        "D_LR_imp_pct": 61.34,
+        "D_SGD_imp_pct": 63.72
+      }
+    },
+    "by_length": {
+      "Short (<=15w)": {
+        "count": 29142,
+        "A_SVC_imp_pct": 36.25,
+        "D_LR_imp_pct": 69.79
+      },
+      "Medium (16-45w)": {
+        "count": 20027,
+        "A_SVC_imp_pct": 36.45,
+        "D_LR_imp_pct": 56.64
+      },
+      "Long (>45w)": {
+        "count": 831,
+        "A_SVC_imp_pct": 46.57,
+        "D_LR_imp_pct": 59.09
+      }
+    },
+    "agreement": {
+      "A+LinearSVC_vs_B+LinearSVC": {
+        "agree_pct": 71.76,
+        "cohen_kappa": 0.4735
+      },
+      "B+LinearSVC_vs_D+LinearSVC": {
+        "agree_pct": 85.51,
+        "cohen_kappa": 0.6856
+      },
+      "A+LinearSVC_vs_D+LR": {
+        "agree_pct": 68.67,
+        "cohen_kappa": 0.4185
+      },
+      "D+LinearSVC_vs_D+LR": {
+        "agree_pct": 97.76,
+        "cohen_kappa": 0.9512
+      },
+      "D+LR_vs_D+SGD": {
+        "agree_pct": 84.68,
+        "cohen_kappa": 0.6677
+      }
+    },
+    "dlr_prob_implicit_hist": {
+      "counts": [
+        5009,
+        3376,
+        2961,
+        3066,
+        3415,
+        3835,
+        4442,
+        5479,
+        7286,
+        11131
+      ],
+      "edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "high_conf_pct": 53.6,
+      "uncertain_pct": 14.5
+    }
+  },
+  "total_runtime_sec": 285.89
+}

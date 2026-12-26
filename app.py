@@ -1,10 +1,13 @@
 """
 Interactive Streamlit Prototype for:
 "Explicit and Implicit Aspect-Target Classification in Product Reviews:
- Feature Ablation, Cross-Domain Transfer, and Statistical Evaluation"
+ Feature Ablation, Cross-Domain Transfer, and Large-Scale Evaluation"
 
-Authors: Nikhil Kumar Singh, Satwik Shaw, Ravikant Raj, Prateek Kumar, Parth Rathore
-Dept. of CSE (Artificial Intelligence), KIET Deemed to be University, Ghaziabad, India
+Authors: Nikhil Kumar Singh, Satwik Shaw, Ravikant Raj, Prateek Kumar,
+         Parth Rathore, Akash Singh (Faculty Mentor)
+Dept. of Computer Science and Engineering (Artificial Intelligence),
+Krishna Institute of Engineering & Technology (KIET),
+Delhi-NCR, Ghaziabad, Uttar Pradesh, India.
 """
 
 import json
@@ -108,7 +111,8 @@ def load_catalog():
 def load_results():
     enh = json.load(open(RESULTS_DIR / "enhanced_results.json", encoding="utf-8"))
     bert = json.load(open(RESULTS_DIR / "distilbert_results.json", encoding="utf-8"))
-    return enh, bert
+    ls = json.load(open(RESULTS_DIR / "large_scale_250k.json", encoding="utf-8"))
+    return enh, bert, ls
 
 
 @st.cache_resource
@@ -224,17 +228,18 @@ PRESETS = {
 
 def main():
     catalog = load_catalog()
-    enh, bert = load_results()
+    enh, bert, ls = load_results()
 
     # Hero header
     st.markdown(
         """
         <div class="hero-box">
-          <p class="hero-title">Explicit vs. Implicit Aspect-Target Classification on ACOS Reviews</p>
+          <p class="hero-title">Explicit vs. Implicit Aspect-Target Classification in Product Reviews (259,434 Rows)</p>
           <p class="hero-sub">
             Interactive Research Prototype &nbsp;|&nbsp;
-            <b>Nikhil Kumar Singh</b>, Satwik Shaw, Ravikant Raj, Prateek Kumar, Parth Rathore &nbsp;|&nbsp;
-            <i>Dept. of CSE (AI), KIET Deemed to be University, Ghaziabad, India</i>
+            <b>Nikhil Kumar Singh</b>, Satwik Shaw, Ravikant Raj, Prateek Kumar, Parth Rathore,
+            Akash Singh <i>(Faculty Mentor)</i> &nbsp;|&nbsp;
+            <i>Dept. of CSE (AI), Krishna Institute of Engineering &amp; Technology (KIET), Delhi-NCR, Ghaziabad, UP, India</i>
           </p>
         </div>
         """,
@@ -275,12 +280,13 @@ def main():
     st.sidebar.caption("Tip: Try switching between Config A (Text Only), Config B (Text+Category), and Config D (Fusion+Meta) to compare predictions live.")
 
     # Main tabs
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "Live Predictor",
         "Batch CSV Test",
         "Paper Benchmarks",
+        "250k External Study",
         "Calibration & Errors",
-        "Dataset Audit & About",
+        "Architecture & About",
     ])
 
     # ==================== TAB 1: LIVE PREDICTOR ====================
@@ -524,8 +530,112 @@ def main():
         if (FIG_DIR / "c_fig9_cross_and_weights.png").exists():
             st.image(str(FIG_DIR / "c_fig9_cross_and_weights.png"), caption="Cross-Domain Transfer Heatmap & Top Laptop B+LinearSVC Feature Weights", use_container_width=True)
 
-    # ==================== TAB 4: CALIBRATION & ERRORS ====================
+    # ==================== TAB 4: 250K EXTERNAL STUDY ====================
     with tab4:
+        st.subheader("Large-Scale External Study — 250,000 Real Reviews (Total Study: 259,434 Rows)")
+        st.info(
+            "**Honest Evaluation Note:** External Amazon Polarity (200,000) and Yelp Review Full (50,000) reviews "
+            "carry polarity / star ratings only — **no gold explicit/implicit ACOS labels**. Therefore, **no "
+            "ground-truth accuracy is claimed** on them; we evaluate CPU throughput, rating/length implicitness "
+            "shifts, confidence concentration, and inter-model agreement (Cohen's κ)."
+        )
+        amz = ls["amazon_200k"]
+        ylp = ls["yelp_50k"]
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Total Study Rows", "259,434", "9,434 gold + 250k ext.")
+        m2.metric("Peak CPU Speed (Yelp)", f"{ylp['models']['A+LinearSVC']['throughput_per_sec']:,.0f}/s", "A+LinearSVC (0.96s)")
+        m3.metric("D+LR vs D+SVC (Amz)", f"{amz['agreement']['D+LinearSVC_vs_D+LR']['agree_pct']:.2f}%", f"κ = {amz['agreement']['D+LinearSVC_vs_D+LR']['cohen_kappa']:.3f}")
+        m4.metric("D+LR vs D+SVC (Yelp)", f"{ylp['agreement']['D+LinearSVC_vs_D+LR']['agree_pct']:.2f}%", f"κ = {ylp['agreement']['D+LinearSVC_vs_D+LR']['cohen_kappa']:.3f}")
+
+        st.markdown("### Table III: 250,000-Row CPU Speed, Prevalence & Agreement")
+        ls_rows = []
+        for corp_lbl, blk in [("Amazon 200k", amz), ("Yelp 50k", ylp)]:
+            for mk, mlbl in [
+                ("A+LinearSVC", "A+LinearSVC (Text)"),
+                ("B+LinearSVC", "B+LinearSVC (T+C)"),
+                ("D+LinearSVC", "D+LinearSVC (Fusion)"),
+                ("D+LR", "D+LR (Fusion)"),
+                ("D+SGD", "D+SGD (Dev-Best)"),
+            ]:
+                mr = blk["models"][mk]
+                ag_key = f"{mk}_vs_D+LR" if mk != "D+LR" else None
+                if mk == "D+SGD":
+                    ag_key = "D+LR_vs_D+SGD"
+                if mk == "D+LR":
+                    ag_txt = "Reference (100%)"
+                elif ag_key in blk["agreement"]:
+                    ag = blk["agreement"][ag_key]
+                    ag_txt = f"{ag['agree_pct']:.2f}% (κ={ag['cohen_kappa']:.3f})"
+                else:
+                    ag_txt = "—"
+                ls_rows.append({
+                    "Corpus (N)": corp_lbl,
+                    "Model": mlbl,
+                    "Time (s)": round(mr["total_sec"], 2),
+                    "Throughput (rev/s)": f"{mr['throughput_per_sec']:,.0f}/s",
+                    "ms / Review": round(mr["ms_per_review"], 4),
+                    "Pred. Implicit %": f"{mr['pred_implicit_pct']:.2f}%",
+                    "D+LR Agreement (κ)": ag_txt,
+                })
+        st.dataframe(pd.DataFrame(ls_rows), hide_index=True, use_container_width=True)
+
+        if (FIG_DIR / "hd_fig2_key_results.png").exists():
+            st.image(
+                str(FIG_DIR / "hd_fig2_key_results.png"),
+                caption="Paper Fig. 2: Gold Test Macro F1 (a–b), Yelp 50k Star-Rating Implicit Rate (c), and Amazon 200k CPU Throughput (d)",
+                use_container_width=True,
+            )
+
+        sc1, sc2 = st.columns(2)
+        with sc1:
+            st.markdown("#### Amazon 200k: Polarity & Length Slices")
+            az_s = []
+            for lbl, src in [
+                ("Negative (0)", amz["by_rating"]["Negative"]),
+                ("Positive (1)", amz["by_rating"]["Positive"]),
+                ("Short (≤15w)", amz["by_length"]["Short (<=15w)"]),
+                ("Medium (16–45w)", amz["by_length"]["Medium (16-45w)"]),
+                ("Long (>45w)", amz["by_length"]["Long (>45w)"]),
+            ]:
+                az_s.append({
+                    "Slice": lbl,
+                    "Count": f"{src['count']:,}",
+                    "A+SVC Imp%": f"{src['A_SVC_imp_pct']:.2f}%",
+                    "D+LR Imp%": f"{src['D_LR_imp_pct']:.2f}%",
+                })
+            st.dataframe(pd.DataFrame(az_s), hide_index=True, use_container_width=True)
+            st.caption(
+                f"D+LR confidence: **{amz['dlr_prob_implicit_hist']['high_conf_pct']:.2f}%** high-confidence (≤0.2 or ≥0.8), "
+                f"**{amz['dlr_prob_implicit_hist']['uncertain_pct']:.2f}%** uncertain (0.4–0.6)."
+            )
+        with sc2:
+            st.markdown("#### Yelp 50k: Star-Rating & Length Slices")
+            yp_s = []
+            for sr in ["1-Star", "2-Star", "3-Star", "4-Star", "5-Star"]:
+                src = ylp["by_rating"][sr]
+                yp_s.append({
+                    "Slice": sr,
+                    "Count": f"{src['count']:,}",
+                    "A+SVC Imp%": f"{src['A_SVC_imp_pct']:.2f}%",
+                    "D+LR Imp%": f"{src['D_LR_imp_pct']:.2f}%",
+                })
+            for lk, lbl in [("Short (<=15w)", "Short (≤15w)"), ("Medium (16-45w)", "Medium (16–45w)"), ("Long (>45w)", "Long (>45w)")]:
+                src = ylp["by_length"][lk]
+                yp_s.append({
+                    "Slice": lbl,
+                    "Count": f"{src['count']:,}",
+                    "A+SVC Imp%": f"{src['A_SVC_imp_pct']:.2f}%",
+                    "D+LR Imp%": f"{src['D_LR_imp_pct']:.2f}%",
+                })
+            st.dataframe(pd.DataFrame(yp_s), hide_index=True, use_container_width=True)
+            st.caption(
+                f"1-Star complaints show higher implicitness than 4-Star praise (+11.82 pts A+SVC). "
+                f"D+LR confidence: **{ylp['dlr_prob_implicit_hist']['high_conf_pct']:.2f}%** high-confidence."
+            )
+
+    # ==================== TAB 5: CALIBRATION & ERRORS ====================
+    with tab5:
         st.subheader(f"Live Threshold Tuning Lab ({domain_label} — Calibrated D+SGD)")
         y_true, p_imp = load_cal_probs(domain_key)
         opt_t = enh["laptop_experiments" if domain_key == "laptop" else "restaurant_experiments"]["calibrated_thresholding"]["optimal_dev_threshold"]
@@ -578,9 +688,17 @@ def main():
             err_rows.append({"Error Type": "Explicit → Implicit", "Category": ex["category"], "Sentence": ex["sentence"]})
         st.dataframe(pd.DataFrame(err_rows), hide_index=True, use_container_width=True)
 
-    # ==================== TAB 5: AUDIT & ABOUT ====================
-    with tab5:
-        st.subheader("Official ACOS Dataset Audit")
+    # ==================== TAB 6: ARCHITECTURE, AUDIT & ABOUT ====================
+    with tab6:
+        st.subheader("System Architecture (6-Stage Leak-Free Pipeline)")
+        if (FIG_DIR / "hd_arch_diagram.png").exists():
+            st.image(
+                str(FIG_DIR / "hd_arch_diagram.png"),
+                caption="Paper Fig. 1: End-to-End System Architecture (259,434 Rows, Anti-Leakage Firewall, 7 Models, 250k CPU Test & Live App)",
+                use_container_width=True,
+            )
+
+        st.subheader("Official ACOS Dataset Audit (Tier 1 Gold)")
         arows = []
         for dom_lbl, dk in [("Laptop-ACOS", "laptop"), ("Restaurant-ACOS", "restaurant")]:
             for sp in ["train", "dev", "test"]:
@@ -598,17 +716,15 @@ def main():
                 })
         st.dataframe(pd.DataFrame(arows), hide_index=True, use_container_width=True)
 
-        if (FIG_DIR / "c_fig1_pipeline.png").exists():
-            st.image(str(FIG_DIR / "c_fig1_pipeline.png"), caption="Five-Stage Experimental Pipeline", use_container_width=True)
-
         st.markdown(
             """
             ### Research Paper & Team
-            - **Title:** *Explicit and Implicit Aspect-Target Classification in Product Reviews: Feature Ablation, Cross-Domain Transfer, and Statistical Evaluation*
-            - **Authors:** Nikhil Kumar Singh, Satwik Shaw, Ravikant Raj, Prateek Kumar, and Parth Rathore
-            - **Affiliation:** Department of Computer Science Engineering (Artificial Intelligence), KIET Deemed to be University, Ghaziabad, India
-            - **Datasets:** Official `NUSTM/ACOS` benchmarks — Laptop-ACOS (5,773 quads) and Restaurant-ACOS (3,661 quads), Cai et al. (ACL 2021)
-            - **Reproducibility:** Fixed `random_state=42`, zero aspect/opinion span leakage, pipeline-scoped TF-IDF & scaling.
+            - **Title:** *Explicit and Implicit Aspect-Target Classification in Product Reviews: Feature Ablation, Cross-Domain Transfer, and Large-Scale Evaluation*
+            - **Authors:** Nikhil Kumar Singh, Satwik Shaw, Ravikant Raj, Prateek Kumar, Parth Rathore, and Akash Singh *(Faculty Mentor)*
+            - **Affiliation:** Department of Computer Science and Engineering (Artificial Intelligence), Krishna Institute of Engineering & Technology (KIET), Delhi-NCR, Ghaziabad, Uttar Pradesh, India.
+            - **Datasets:** Tier 1 Gold `NUSTM/ACOS` — Laptop-ACOS (5,773 rows) and Restaurant-ACOS (3,661 rows), Cai et al. (ACL 2021); Tier 2 External Unlabeled — Amazon Polarity (200,000 rows) and Yelp Review Full (50,000 rows), Zhang, Zhao & LeCun (NeurIPS 2015). **Total: 259,434 rows.**
+            - **Reproducibility:** Fixed `random_state=42`, CPU-only (no GPU), zero aspect/opinion span leakage, pipeline-scoped TF-IDF & scaling.
+            - **Acknowledgment:** The authors thank the creators of the public `NUSTM/ACOS` and `Amazon Polarity / Yelp Review Full` benchmark datasets, which enabled all experiments reported in this study.
             """
         )
 
